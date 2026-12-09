@@ -18,6 +18,7 @@ from app.modules.usuarios.unit_of_work import UsuarioUnitOfWork
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 COOKIE_NAME = "access_token"
+COOKIE_SAMESITE = "none" if settings.COOKIE_SECURE else "lax"
 
 
 def get_auth_service() -> AuthService:
@@ -37,15 +38,15 @@ def registrar(data: UserCreate, service: ServiceDep):
 
 @router.post("/token", response_model=MensajeRespuesta)
 def login(
-    form: Annotated[OAuth2PasswordRequestForm, Depends()],
-    response: Response,
-    service: ServiceDep,
+        form: Annotated[OAuth2PasswordRequestForm, Depends()],
+        response: Response,
+        service: ServiceDep,
 ):
     try:
         token = service.autenticar(form.username, form.password)
     except CredencialesIncorrectas:
         raise HTTPException(
-            status.HTTP_401_UNAUTHORIZED,
+            status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Credenciales incorrectas",
             headers={"WWW-Authenticate": "Bearer"},
         )
@@ -55,23 +56,21 @@ def login(
     response.set_cookie(
         key=COOKIE_NAME,
         value=token,
-        httponly=True,  # JavaScript no puede leerla
+        httponly=True,
         max_age=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
-        samesite="lax",
+        samesite=COOKIE_SAMESITE,
         secure=settings.COOKIE_SECURE,
         path="/",
     )
-    # El token NO va en el cuerpo: solo viaja en la cookie.
     return MensajeRespuesta(message="Login exitoso")
 
 
 @router.post("/logout", response_model=MensajeRespuesta)
 def logout(response: Response):
-    # Para borrar una cookie hay que repetir los mismos atributos con que se creó.
     response.delete_cookie(
         key=COOKIE_NAME,
         httponly=True,
-        samesite="lax",
+        samesite=COOKIE_SAMESITE,
         secure=settings.COOKIE_SECURE,
         path="/",
     )
