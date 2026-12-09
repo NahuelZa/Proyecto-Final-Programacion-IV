@@ -17,7 +17,6 @@ export function useProductos({ pagina, limite, search, categoriaId }: Filtros) {
   const queryClient = useQueryClient();
 
   const query = useQuery({
-    // useQuery con combinacion de filtros
     queryKey: ["productos", { pagina, limite, search, categoriaId }],
     queryFn: () =>
       productosApi.listarProductos({
@@ -27,9 +26,6 @@ export function useProductos({ pagina, limite, search, categoriaId }: Filtros) {
         categoria_id: categoriaId ?? undefined,
       }),
   });
-
-  // Todas las listas de productos (catálogo y panel) empiezan con "productos":
-  // invalidar ese prefijo las deja a todas como "viejas".
   const refrescar = () => queryClient.invalidateQueries({ queryKey: ["productos"] });
 
   const crear = useMutation({

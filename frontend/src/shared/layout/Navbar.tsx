@@ -34,8 +34,7 @@ export function Navbar() {
             <NavLink to="/mis-pedidos" className={claseDeEnlace}>
               Mis pedidos
             </NavLink>
-          ) : null}
-          {/* Mostrar el panel solo a admin es comodidad; el backend lo exige igual. */}
+          ) : null}          
           {isAdmin ? (
             <NavLink to="/admin/resumen" className={claseDeEnlace}>
               Panel admin

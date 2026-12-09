@@ -14,8 +14,8 @@ const POR_PAGINA = 12;
 
 export function CatalogoPage() {
   const [pagina, setPagina] = useState(1);
-  const [texto, setTexto] = useState(""); // lo que se está escribiendo
-  const [busqueda, setBusqueda] = useState(""); // lo que se buscó de verdad
+  const [texto, setTexto] = useState(""); 
+  const [busqueda, setBusqueda] = useState(""); 
   const [categoriaId, setCategoriaId] = useState<number | null>(null);
  
 

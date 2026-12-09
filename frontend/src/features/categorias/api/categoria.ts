@@ -18,10 +18,9 @@ export async function actualizarCategoria(
   payload: CategoriaPayload,
 ): Promise<Categoria> {
   const { data } = await api.put<Categoria>(`${BASE}/${id}`, payload);
-  return data;
-}
-
-/** Baja lógica: el backend responde 204 sin cuerpo. */
+  return data;}
+  
+/*Baja Logica*/
 export async function eliminarCategoria(id: number): Promise<void> {
   await api.delete(`${BASE}/${id}`);
 }

@@ -20,12 +20,11 @@ export function RegisterPage() {
           password: value.password,
         });
       } catch {
-        /* el mensaje queda en el store */
       }
     },
   });
 
-  // Si ya hay sesión (por ejemplo, después de registrarse), vamos al inicio.
+  
   if (usuario) return <Navigate to="/" replace />;
 
   return (

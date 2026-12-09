@@ -1,9 +1,7 @@
 import { Button } from "@/shared/ui/Button";
 
 interface Props {
-  /** Página actual, empezando en 1. */
   pagina: number;
-  /** Cantidad total de registros (el `total` que devuelve la API). */
   total: number;
   porPagina: number;
   onCambiar: (pagina: number) => void;

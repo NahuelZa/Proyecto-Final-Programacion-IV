@@ -26,8 +26,7 @@ export const useCartStore = create<CartState>()(
       agregar: (producto) =>
         set((state) => {
           const existente = state.items.find((i) => i.producto_id === producto.producto_id);
-          if (existente) {
-            // Ya estaba en el carrito: sumamos una unidad.
+          if (existente) {            
             return {
               items: state.items.map((i) =>
                 i.producto_id === producto.producto_id ? { ...i, cantidad: i.cantidad + 1 } : i,
@@ -47,7 +46,6 @@ export const useCartStore = create<CartState>()(
 
       vaciar: () => set({ items: [] }),
 
-      // El total se calcula a partir de los ítems: guardarlo podría dejarlo desincronizado.
       total: () => get().items.reduce((suma, i) => suma + i.precio_unitario * i.cantidad, 0),
     }),
     { name: "cart-storage" },

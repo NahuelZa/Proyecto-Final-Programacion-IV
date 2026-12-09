@@ -12,7 +12,6 @@ export function useCategorias() {
     queryFn: categoriasApi.listarCategorias,
   });
 
-  // Tras crear, editar o borrar, el listado guardado quedó viejo: se vuelve a pedir.
   const refrescar = () => queryClient.invalidateQueries({ queryKey: CATEGORIAS_KEY });
 
   const crear = useMutation({

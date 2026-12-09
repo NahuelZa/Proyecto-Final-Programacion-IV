@@ -12,7 +12,6 @@ import { Input } from "@/shared/ui/Input";
 import { Modal } from "@/shared/ui/Modal";
 
 interface Props {
-  /** null = alta; con valor = edición. */
   producto: Producto | null;
   categorias: Categoria[];
   guardando: boolean;

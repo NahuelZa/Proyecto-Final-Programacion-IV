@@ -29,7 +29,7 @@ export function MisPedidosPage() {
 
   const cerrarCancelacion = () => {
     setACancelar(null);
-    reset(); // para que el error de este intento no aparezca en el próximo
+    reset(); 
   };
 
   const confirmarCancelacion = () => {

@@ -13,9 +13,7 @@ import { Paginacion } from "@/shared/components/Paginacion";
 interface DataTableProps<T> {
   data: T[];
   columns: ColumnDef<T>[];
-  /** Clases de ancho por id de columna, ej. { id: "w-[8%]" }. */
   colWidth?: Record<string, string>;
-  /** Letra más chica y scroll horizontal, para tablas anchas. */
   dense?: boolean;
   pageSize?: number;
 }

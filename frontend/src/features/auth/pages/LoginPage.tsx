@@ -14,13 +14,12 @@ export function LoginPage() {
       setError(null);
       try {
         await login(value.username, value.password);
-      } catch {
-        /* el mensaje queda en el store */
+      } catch {      
       }
     },
   });
 
-  // Si ya hay sesión, no tiene sentido ver el login.
+  
   if (usuario) {
     return <Navigate to={usuario.role === "admin" ? "/admin/resumen" : "/"} replace />;
   }

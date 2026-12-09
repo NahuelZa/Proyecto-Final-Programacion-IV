@@ -11,7 +11,7 @@ interface Props {
 }
 
 // Copia de la máquina de estados del backend, SOLO para decidir qué botones mostrar.
-// El backend valida cada cambio igual. Los estados terminales no tienen siguiente.
+// El backend valida cada cambio igual. Los estados terminales no tienen siguiente. IA 
 const SIGUIENTE: Partial<Record<EstadoPedido, { estado: EstadoPedido; texto: string }>> = {
   PENDIENTE: { estado: "EN_PREPARACION", texto: "Preparar" },
   EN_PREPARACION: { estado: "ENTREGADO", texto: "Entregar" },
@@ -70,8 +70,7 @@ export function TablaPedidos({ pedidos, cambiando, onVerDetalle, onCambiarEstado
               className="cursor-pointer rounded border border-zinc-300 bg-white px-2 py-1 text-xs text-zinc-700 hover:bg-zinc-50"
             >
               Detalle
-            </button>
-            {/* Los estados no terminales pueden avanzar o cancelarse. */}
+            </button>            
             {siguiente ? (
               <>
                 <button

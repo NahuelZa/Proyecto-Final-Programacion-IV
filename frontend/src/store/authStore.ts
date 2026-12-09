@@ -6,9 +6,7 @@ import { queryClient } from "@/shared/api/queryClient";
 
 interface AuthState {
   usuario: Usuario | null;
-  /** true mientras se verifica la sesión al iniciar (GET /auth/me). */
   cargando: boolean;
-  /** true mientras un login o registro está en curso. */
   enviando: boolean;
   error: string | null;
 
@@ -75,7 +73,7 @@ export const useAuthStore = create<AuthState>()(
         try {
           await authApi.requestLogout();
         } catch {
-          // Aun si falla la red, limpiamos el estado local.
+          
         }
         set({ usuario: null, error: null, enviando: false });
         queryClient.clear();

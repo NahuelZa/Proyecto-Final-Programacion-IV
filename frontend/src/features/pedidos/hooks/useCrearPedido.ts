@@ -7,8 +7,6 @@ export function useCrearPedido() {
   const mutation = useMutation({
     mutationFn: pedidosApi.crearPedido,
     onSuccess: () => {
-      // El pedido descontó stock en el servidor: hay que refrescar los pedidos
-      // y también el catálogo.
       void queryClient.invalidateQueries({ queryKey: ["pedidos"] });
       void queryClient.invalidateQueries({ queryKey: ["productos"] });
     },

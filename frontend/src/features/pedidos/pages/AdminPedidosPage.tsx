@@ -35,7 +35,7 @@ export function AdminPedidosPage() {
     ) {
       return;
     }
-    reset(); // borra el error de un intento anterior
+    reset(); 
     cambiar({ id: pedido.id, estado });
   };
 
